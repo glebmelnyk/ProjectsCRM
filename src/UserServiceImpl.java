@@ -1,9 +1,12 @@
+import java.util.Comparator;
+import java.util.List;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 public class UserServiceImpl implements UserService{
 
     @Override
-    public String createUser(String username, String email) {
+    public ProcessResult<String> createUser(String username, String email) {
 
         User user = new User();
 
@@ -13,27 +16,36 @@ public class UserServiceImpl implements UserService{
 
         Storage.USERS.add(user);
 
-        return user.getId();
+        return ProcessResult.result(user.getId(), ProcessResultStatus.CREATED);
+
     }
 
     @Override
-    public void deleteUser(String id){
+    public ProcessResult<Void> deleteUser(String id){
+        ProcessResult<Void> result = ProcessResult.result(null, null);
+        ProcessResultStatus status;
         User userToRemove = null;
+
         for(User user: Storage.USERS){
             if(user.getId().equals(id)){
                 userToRemove = user;
-                break;
             }
         }
         if(userToRemove!=null) {
             Storage.USERS.remove(userToRemove);
+            status = ProcessResultStatus.DELETED;
+            String message = ProcessResultStatus.DELETED.getDescription().formatted(userToRemove.getId());
+            result.setMessage(message);
         }else{
+            status = ProcessResultStatus.FAILED;
             System.out.println("User with this ID doesn't exist, please try again");
         }
+        result.setStatus(status);
+        return result;
     }
 
     @Override
-    public void updateUser(String id, String newName, String newEmail) {
+    public ProcessResult<User> updateUser(String id, String newName, String newEmail) {
 
         User userToUpd = null;
         boolean emailExists = false;
@@ -41,30 +53,31 @@ public class UserServiceImpl implements UserService{
         for (User user : Storage.USERS) {
             if (user.getId().equals(id)) {
                 userToUpd = user;
-                break;
             }
         }
 
         if (userToUpd == null) {
             System.out.println("User with this ID doesn't exist, please try again");
-            return;
+            return ProcessResult.failedProcessResult(null);
         }
 
         if (newEmail != null) {
-
-            for(User userEmail : Storage.USERS){
-                if(userEmail == userToUpd){
+            List<User> userList= Storage.USERS.stream().sorted(Comparator.comparing(User::getEmail)).toList();
+            for(User user : userList){
+                if(user.getEmail().equals(userToUpd.getEmail())){
+                    user.setName("Jopa");
                     continue;
                 }
-                if(userEmail.getEmail().equals(newEmail)){
+                if(newEmail.equals(user.getEmail())){
                     emailExists = true;
                     break;
                 }
+
             }
             
             if (emailExists){
                 System.out.println("This email already exists, please try again");
-                return;
+                return ProcessResult.failedProcessResult(null);
             }else{
                 userToUpd.setEmail(newEmail);
             }
@@ -73,6 +86,7 @@ public class UserServiceImpl implements UserService{
         if (newName != null) {
             userToUpd.setName(newName);
         }
+        return ProcessResult.result(userToUpd, ProcessResultStatus.UPDATED);
     }
 }
 

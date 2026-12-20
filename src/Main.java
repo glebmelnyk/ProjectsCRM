@@ -7,11 +7,28 @@ public class Main {
         String username = "john_doe";
         String email = "john_doe@example.com";
 
-        String userId = userService.createUser(username, email);
-
+        ProcessResult<String> userId = userService.createUser(username, email);
+        System.out.println(userId.getMessage());
 
         System.out.println("User created with ID: " + userId);
 
         Storage.USERS.forEach(System.out::println);
+
+        String username1 = "gleb_m";
+        String email1 = "";
+
+        ProcessResult<String> userId1 = userService.createUser(username1, email1);
+
+        userService.updateUser(userId1.getValue(), "Zalupa", "jopa@mail.ua");
+
+        Storage.USERS.forEach(System.out::println);
+
+        System.out.println(userId1.isValid());
+
+        ProcessResult<Void> voidProcessResult = userService.deleteUser(userId.getValue());
+
+        System.out.println(voidProcessResult.getMessage());
+
+
     }
 }
