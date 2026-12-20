@@ -1,7 +1,9 @@
 public interface UserService {
-    String createUser(String username, String email);
+    ProcessResult<String> createUser(String username, String email);
 
-    void deleteUser(String id);
+    ProcessResult<Void> deleteUser(String id);
 
-    void updateUser(String id, String newName, String newEmail);
+    ProcessResult<User> updateUser(String id, String newName, String newEmail);
+
+
 }
