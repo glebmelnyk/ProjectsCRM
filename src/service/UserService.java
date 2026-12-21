@@ -1,3 +1,8 @@
+package service;
+
+import model.User;
+import process.ProcessResult;
+
 public interface UserService {
     ProcessResult<String> createUser(String username, String email);
 

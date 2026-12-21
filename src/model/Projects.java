@@ -1,3 +1,5 @@
+package model;
+
 public class Projects {
     private String id;
     private User user;

@@ -1,3 +1,8 @@
+package utility;
+
+import model.Projects;
+import model.User;
+
 import java.util.ArrayList;
 import java.util.List;
 

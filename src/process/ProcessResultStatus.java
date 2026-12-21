@@ -1,8 +1,10 @@
+package process;
+
 public enum ProcessResultStatus {
 
-    CREATED("User %s has been successfully created"),
-    UPDATED("User %s information has been successfully updated"),
-    DELETED("User %s has been deleted"),
+    CREATED("model.User %s has been successfully created"),
+    UPDATED("model.User %s information has been successfully updated"),
+    DELETED("model.User %s has been deleted"),
     FAILED("The operation has failed");
 
     private final String description;

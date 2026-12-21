@@ -1,9 +1,15 @@
+package service;
+
+import model.User;
+import process.ProcessResult;
+import process.ProcessResultStatus;
+import utility.Storage;
+
 import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
-import java.util.stream.Collectors;
 
-public class UserServiceImpl implements UserService{
+public class UserServiceImpl implements UserService {
 
     @Override
     public ProcessResult<String> createUser(String username, String email) {
@@ -38,7 +44,7 @@ public class UserServiceImpl implements UserService{
             result.setMessage(message);
         }else{
             status = ProcessResultStatus.FAILED;
-            System.out.println("User with this ID doesn't exist, please try again");
+            System.out.println("model.User with this ID doesn't exist, please try again");
         }
         result.setStatus(status);
         return result;
@@ -57,7 +63,7 @@ public class UserServiceImpl implements UserService{
         }
 
         if (userToUpd == null) {
-            System.out.println("User with this ID doesn't exist, please try again");
+            System.out.println("model.User with this ID doesn't exist, please try again");
             return ProcessResult.failedProcessResult(null);
         }
 
