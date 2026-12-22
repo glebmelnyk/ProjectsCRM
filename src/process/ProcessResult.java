@@ -1,3 +1,5 @@
+package process;
+
 public class ProcessResult <T>{
     private final T value;
     private ProcessResultStatus status;

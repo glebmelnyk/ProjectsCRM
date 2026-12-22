@@ -1,7 +1,10 @@
-public class User {
+package model;
+
+public class User extends DataBaseModel{
     private String id;
     private String name;
     private String email;
+    private Long dataBaseId;
 
     public User() {
     }
@@ -10,6 +13,13 @@ public class User {
         this.id = id;
         this.name = name;
         this.email = email;
+    }
+
+    public User(String id, String name, String email, Long dataBaseId) {
+        this.id = id;
+        this.name = name;
+        this.email = email;
+        this.dataBaseId = dataBaseId;
     }
 
     public String getId() {
@@ -38,10 +48,15 @@ public class User {
 
     @Override
     public String toString() {
-        return "User{" +
+        return "model.User{" +
                 "id='" + id + '\'' +
                 ", name='" + name + '\'' +
                 ", email='" + email + '\'' +
                 '}';
+    }
+
+    @Override
+    public Long id() {
+        return this.dataBaseId;
     }
 }
