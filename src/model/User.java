@@ -1,62 +1,48 @@
 package model;
 
-public class User extends DataBaseModel{
-    private String id;
-    private String name;
-    private String email;
-    private Long dataBaseId;
+import metadata.UserMetaData;
+import myjdbc.DataBaseModel;
 
-    public User() {
+import java.util.Map;
+
+public class User extends DataBaseModel {
+
+    public User(Map<String, Object> values) {
+        super(values);
     }
 
-    public User(String id, String name, String email) {
-        this.id = id;
-        this.name = name;
-        this.email = email;
+    @Override
+    public Integer id() {
+        return (Integer) super.getValue(UserMetaData.ID) ;
     }
 
-    public User(String id, String name, String email, Long dataBaseId) {
-        this.id = id;
-        this.name = name;
-        this.email = email;
-        this.dataBaseId = dataBaseId;
-    }
-
-    public String getId() {
-        return id;
-    }
-
-    public void setId(String id) {
-        this.id = id;
+    public void setId(Integer id) {
+        super.setValue(UserMetaData.ID, id);
     }
 
     public String getName() {
-        return name;
+        return (String) super.getValue(UserMetaData.NAME);
     }
 
     public void setName(String name) {
-        this.name = name;
+        super.setValue(UserMetaData.NAME, name);
     }
 
     public String getEmail() {
-        return email;
+        return (String) super.getValue(UserMetaData.EMAIL);
     }
 
     public void setEmail(String email) {
-        this.email = email;
+        super.setValue(UserMetaData.EMAIL, email);
     }
 
     @Override
     public String toString() {
-        return "model.User{" +
-                "id='" + id + '\'' +
-                ", name='" + name + '\'' +
-                ", email='" + email + '\'' +
+        return "User{" +
+                "id='" + id() + '\'' +
+                ", name='" + getName() + '\'' +
+                ", email='" + getEmail() + '\'' +
                 '}';
     }
 
-    @Override
-    public Long id() {
-        return this.dataBaseId;
-    }
 }

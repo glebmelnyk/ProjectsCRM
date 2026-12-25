@@ -1,59 +1,58 @@
 package model;
 
-public class Car extends DataBaseModel{
-    private String brand;
-    private String model;
-    private Integer year;
-    private Long id;
+import metadata.CarMetaData;
+import myjdbc.DataBaseModel;
 
-    public Car(String brand, String model, Integer year) {
-        this.brand = brand;
-        this.model = model;
-        this.year = year;
+import java.util.Map;
+
+public class Car extends DataBaseModel {
+
+    private Integer id;
+
+
+
+    public Car(Map<String, Object> values){
+        super (values);
     }
 
-    public Car(String brand, String model, Integer year, Long id) {
-        this.brand = brand;
-        this.model = model;
-        this.year = year;
-        this.id = id;
-    }
+    public Car(){}
 
     public String getBrand() {
-        return brand;
+        return (String) super.getValue(CarMetaData.BRAND);
     }
 
     public void setBrand(String brand) {
-        this.brand = brand;
+        super.setValue(CarMetaData.BRAND, brand);
     }
 
     public String getModel() {
-        return model;
+        return (String) super.getValue(CarMetaData.MODEL);
     }
 
     public void setModel(String model) {
-        this.model = model;
+        super.setValue(CarMetaData.MODEL, model);
     }
 
     public Integer getYear() {
-        return year;
+        return (Integer) super.getValue(CarMetaData.YEAR);
     }
 
     public void setYear(Integer year) {
-        this.year = year;
+        super.setValue(CarMetaData.YEAR, year);
     }
 
     @Override
     public String toString() {
         return "Car{" +
-                "brand='" + brand + '\'' +
-                ", model='" + model + '\'' +
-                ", year='" + year + '\'' +
+                "brand='" + getBrand() + '\'' +
+                ", model='" + getModel() + '\'' +
+                ", year='" + getYear() + '\'' +
                 '}';
     }
 
     @Override
-    public Long id() {
+    public Integer id() {
         return this.id;
     }
+
 }
